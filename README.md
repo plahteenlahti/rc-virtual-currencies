@@ -1,6 +1,52 @@
-# Welcome to your Expo app 👋
+# Virtual Currencies - Bedtime Story Generator 🐱
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+This is an [Expo](https://expo.dev) project that generates bedtime stories about cats using OpenAI's API while managing virtual currencies through RevenueCat.
+
+## Features
+
+- **Bedtime Story Generation**: AI-powered cat stories perfect for children
+- **Virtual Currency Management**: RevenueCat integration for currency validation and spending
+- **Clean API Design**: RESTful endpoints with proper error handling
+
+## API Endpoints
+
+### POST /generate
+Generates a bedtime story about cats.
+
+**Request Body:**
+```json
+{
+  "customerId": "string (required)",
+  "currencyCode": "string (optional, default: 'COIN')"
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "story": "Once upon a time, there was a little cat named Whiskers...",
+  "currencySpent": {
+    "currency": "COIN",
+    "amount": 1
+  }
+}
+```
+
+**Note:** Each request costs exactly 1 virtual currency, regardless of the story content.
+
+## Environment Variables
+
+Create a `.env` file in your project root with the following variables:
+
+```env
+# RevenueCat Configuration
+RC_API_SECRET_KEY=your_revenuecat_secret_key
+RC_PROJECT_ID=your_revenuecat_project_id
+
+# OpenAI Configuration
+OPENAI_API_KEY=your_openai_api_key
+```
 
 ## Get started
 
