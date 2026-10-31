@@ -26,7 +26,7 @@ export default function Index() {
   useEffect(() => {
     Purchases.setLogLevel(Purchases.LOG_LEVEL.DEBUG);
     Purchases.configure({
-      apiKey: process.env.EXPO_PUBLIC_RC_SDK_KEY_IOS
+      apiKey: process.env.EXPO_PUBLIC_RC_SDK_KEY_IOS ?? ''
     });
     fetchVirtualCurrencies();
   }, []);
